@@ -1,0 +1,46 @@
+<a id="launch-link" href="#">Start Session</a>
+
+<script>
+  const params = new URLSearchParams(window.location.search);
+  const mySurveyUrl = params.get("form"); // Leave "" to test fallback
+  const fallbackUrl = "https://google.com";
+  let surveyWindow = null;
+
+  // 1. Open the standalone about:blank window on a user click
+  document.getElementById("launch-link").addEventListener("click", (e) => {
+    e.preventDefault();
+
+    surveyWindow = window.open(
+      "about:blank",
+      "externalSurvey",
+      "popup=yes,width=700,height=800"
+    );
+
+    if (surveyWindow) {
+      surveyWindow.document.open();
+      surveyWindow.document.write(`
+        <!DOCTYPE html>
+        <html>
+          <head><title>Feedback Survey</title></head>
+          <body style="font-family: sans-serif; padding: 24px;">
+            <h3>Survey Ready</h3>
+            <p>Keep this window open—your survey will load automatically when you close the main tab.</p>
+          </body>
+        </html>
+      `);
+      surveyWindow.document.close();
+
+      // Optional: keep focus on your main tab so the popup sits behind it
+      window.focus();
+    }
+  });
+
+  // 2. When the user closes or leaves the main tab, redirect the popup
+  window.addEventListener("pagehide", () => {
+    const targetUrl = mySurveyUrl ? mySurveyUrl : fallbackUrl;
+
+    if (surveyWindow && !surveyWindow.closed) {
+      surveyWindow.location.replace(targetUrl);
+    }
+  });
+</script>
