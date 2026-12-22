@@ -1,1 +1,0 @@
-document.getElementById('cta')?.addEventListener('click',()=>{const result=document.getElementById('result');result.classList.add('show');result.scrollIntoView({behavior:'smooth',block:'nearest'});});
